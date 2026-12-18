@@ -17,11 +17,11 @@
       <form action="/partition/{{ partition.uuid }}/add-attachment" method="post" enctype="multipart/form-data">
         <input type="text" name="name" id="name" placeholder="{{ _('Name') }}"><br/>
         {{ input_file("." ~ appconfig.INTERACTIVE_EXTS | join(",."), required=true) }}
+        <input type="checkbox" name="is-view" id="is-view">
+        <label for="is-view">{{ _("This file is suitable to be viewed instead of the pdf.") }}</label><br/>
         <br/>
         {{ _("You can also add .mpos file for measures position") }}
         {{ input_file(".mpos", required=false, name="mpos") }}
-        <input type="checkbox" name="is-view" id="is-view">
-        <label for="is-view">{{ _("This file is suitable to be viewed instead of the pdf.") }}</label><br/>
         <input type="submit" value="{{ _('Add') }}">
       </form>
     </details>
