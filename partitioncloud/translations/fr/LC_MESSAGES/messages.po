@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-21 15:46+0100\n"
+"POT-Creation-Date: 2026-12-18 12:08+0100\n"
 "PO-Revision-Date: 2024-01-22 15:24+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: partitioncloud/__init__.py:165
+#: partitioncloud/__init__.py:166
 #, python-format
 msgid "Created user %(username)s"
 msgstr "Utilisateur %(username)s créé"
 
-#: partitioncloud/__init__.py:168
+#: partitioncloud/__init__.py:169
 #, python-format
 msgid "This album does not exists, but user %(username)s has been created"
 msgstr "Cet album n'existe pas. L'utilisateur %(username)s a été créé"
@@ -62,11 +62,11 @@ msgstr "Album quitté."
 msgid "Album deleted."
 msgstr "Album supprimé."
 
-#: partitioncloud/modules/albums.py:213 partitioncloud/modules/partition.py:161
+#: partitioncloud/modules/albums.py:213 partitioncloud/modules/partition.py:175
 msgid "Missing title"
 msgstr "Un titre est requis."
 
-#: partitioncloud/modules/albums.py:215 partitioncloud/modules/partition.py:50
+#: partitioncloud/modules/albums.py:215 partitioncloud/modules/partition.py:51
 msgid "Missing file"
 msgstr "Aucun fichier n'a été fourni."
 
@@ -74,7 +74,7 @@ msgstr "Aucun fichier n'a été fourni."
 msgid "Search results expired"
 msgstr "Les résultats de la recherche ont expiré."
 
-#: partitioncloud/modules/albums.py:236 partitioncloud/modules/partition.py:173
+#: partitioncloud/modules/albums.py:236 partitioncloud/modules/partition.py:187
 msgid "Invalid PDF file"
 msgstr "Fichier PDF invalide"
 
@@ -161,32 +161,32 @@ msgstr "Groupe quitté."
 msgid "Group deleted."
 msgstr "Groupe supprimé."
 
-#: partitioncloud/modules/partition.py:58
+#: partitioncloud/modules/partition.py:59
 msgid "Missing filename."
 msgstr "Pas de nom de fichier"
 
-#: partitioncloud/modules/partition.py:67
+#: partitioncloud/modules/partition.py:68
 msgid "Unsupported file type."
 msgstr "Extension de fichier non supportée"
 
-#: partitioncloud/modules/partition.py:137
+#: partitioncloud/modules/partition.py:151
 msgid "Attachment deleted."
 msgstr "Pièce-jointe supprimée."
 
-#: partitioncloud/modules/partition.py:163
+#: partitioncloud/modules/partition.py:177
 msgid "Missing author in request body (can be null)."
 msgstr "Un nom d'auteur est requis (à minima nul)"
 
-#: partitioncloud/modules/partition.py:165
+#: partitioncloud/modules/partition.py:179
 msgid "Missing lyrics (can be null)."
 msgstr "Des paroles sont requises (à minima nulles)"
 
-#: partitioncloud/modules/partition.py:183
+#: partitioncloud/modules/partition.py:197
 #, python-format
 msgid "Successfully modified %(name)s"
 msgstr "Partition %(name)s modifiée avec succès."
 
-#: partitioncloud/modules/partition.py:199
+#: partitioncloud/modules/partition.py:213
 msgid "Score deleted."
 msgstr "Partition supprimée."
 
@@ -272,8 +272,9 @@ msgstr "Créer un nouvel album"
 
 #: partitioncloud/templates/base.html:50 partitioncloud/templates/base.html:61
 #: partitioncloud/templates/groupe/index.html:12
-#: partitioncloud/templates/partition/details.html:8
-#: partitioncloud/templates/partition/details.html:103
+#: partitioncloud/templates/partition/details.html:10
+#: partitioncloud/templates/partition/details.html:18
+#: partitioncloud/templates/partition/details.html:117
 msgid "Name"
 msgstr "Nom"
 
@@ -305,7 +306,7 @@ msgstr "Nombre de recherches en ligne"
 
 #: partitioncloud/templates/admin/index.html:23
 #: partitioncloud/templates/base.html:100
-#: partitioncloud/templates/partition/details.html:47
+#: partitioncloud/templates/partition/details.html:61
 msgid "Albums"
 msgstr "Albums"
 
@@ -436,15 +437,15 @@ msgstr "Êtes vous sûr de vouloir supprimer cet album ?"
 #: partitioncloud/templates/groupe/index.html:64
 #: partitioncloud/templates/partition/delete.html:10
 #: partitioncloud/templates/partition/delete_attachment.html:10
-#: partitioncloud/templates/partition/details.html:93
-#: partitioncloud/templates/partition/details.html:117
+#: partitioncloud/templates/partition/details.html:107
+#: partitioncloud/templates/partition/details.html:135
 #: partitioncloud/templates/settings/index.html:19
 msgid "Delete"
 msgstr "Supprimer"
 
 #: partitioncloud/templates/albums/album.html:58
 #: partitioncloud/templates/groupe/index.html:49
-#: partitioncloud/templates/partition/details.html:106
+#: partitioncloud/templates/partition/details.html:121
 msgid "Actions"
 msgstr "Actions"
 
@@ -562,6 +563,7 @@ msgstr "paroles"
 #: partitioncloud/templates/components/add_partition.html:13
 #: partitioncloud/templates/groupe/index.html:13
 #: partitioncloud/templates/partition/details.html:12
+#: partitioncloud/templates/partition/details.html:25
 msgid "Add"
 msgstr "Ajouter"
 
@@ -574,7 +576,7 @@ msgid "Select or drag & drop your file"
 msgstr "Sélectionner ou déposer un fichier"
 
 #: partitioncloud/templates/components/partition_container.html:17
-#: partitioncloud/templates/partition/details.html:97
+#: partitioncloud/templates/partition/details.html:111
 msgid "Attachments"
 msgstr "Pièces jointes"
 
@@ -630,11 +632,11 @@ msgstr ""
 "Impossible d'afficher le pdf dans ce navigateur.\n"
 "        Il est conseillé d'utiliser Firefox sur Android."
 
-#: partitioncloud/templates/partition/attachments.html:46
+#: partitioncloud/templates/partition/attachments.html:58
 msgid "Download PDF"
 msgstr "Télécharger le PDF"
 
-#: partitioncloud/templates/partition/attachments.html:49
+#: partitioncloud/templates/partition/attachments.html:61
 #, python-format
 msgid "Download %(file)s"
 msgstr "Télécharger %(file)s"
@@ -652,69 +654,84 @@ msgstr "Êtes vous sûr de vouloir supprimer cette pièce-jointe ?"
 msgid "Add an attachment to %(name)s"
 msgstr "Ajouter une pièce-jointe à %(name)s"
 
-#: partitioncloud/templates/partition/details.html:10
-msgid ""
-"In the case of an mscz file, it is suitable to be viewed instead of the "
-"pdf."
-msgstr "Dans le cas d'un mscz, il est utilisable visuellement."
+#: partitioncloud/templates/partition/details.html:8
+msgid "Add audio"
+msgstr "Ajouter de l'audio"
 
-#: partitioncloud/templates/partition/details.html:19
+#: partitioncloud/templates/partition/details.html:16
+msgid "Add interactive score"
+msgstr "Ajouter une partition interactive"
+
+#: partitioncloud/templates/partition/details.html:21
+msgid "You can also add .mpos file for measures position"
+msgstr "Ajouter un fichier .mpos contenant les emplacements des mesures dans le PDF"
+
+#: partitioncloud/templates/partition/details.html:24
+msgid "This file is suitable to be viewed instead of the pdf."
+msgstr "Ce fichier est utilisable visuellement."
+
+#: partitioncloud/templates/partition/details.html:33
 #, python-format
 msgid "Details of \"%(name)s\""
 msgstr "Détails de \"%(name)s\""
 
-#: partitioncloud/templates/partition/details.html:28
+#: partitioncloud/templates/partition/details.html:42
 msgid "Added by"
 msgstr "Responsable de l'ajout"
 
-#: partitioncloud/templates/partition/details.html:41
+#: partitioncloud/templates/partition/details.html:55
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: partitioncloud/templates/partition/details.html:59
+#: partitioncloud/templates/partition/details.html:73
 msgid "File"
 msgstr "Fichier"
 
-#: partitioncloud/templates/partition/details.html:69
+#: partitioncloud/templates/partition/details.html:83
 msgid "Source"
 msgstr "Source"
 
-#: partitioncloud/templates/partition/details.html:77
-#: partitioncloud/templates/partition/details.html:78
+#: partitioncloud/templates/partition/details.html:91
+#: partitioncloud/templates/partition/details.html:92
 msgid "Title"
 msgstr "Titre"
 
-#: partitioncloud/templates/partition/details.html:81
-#: partitioncloud/templates/partition/details.html:82
+#: partitioncloud/templates/partition/details.html:95
+#: partitioncloud/templates/partition/details.html:96
 msgid "Author"
 msgstr "Auteur"
 
-#: partitioncloud/templates/partition/details.html:85
-#: partitioncloud/templates/partition/details.html:86
+#: partitioncloud/templates/partition/details.html:99
+#: partitioncloud/templates/partition/details.html:100
 msgid "Lyrics"
 msgstr "Paroles"
 
-#: partitioncloud/templates/partition/details.html:90
+#: partitioncloud/templates/partition/details.html:104
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: partitioncloud/templates/partition/details.html:98
+#: partitioncloud/templates/partition/details.html:112
 msgid "Open the player"
 msgstr "Ouvrir le lecteur"
 
-#: partitioncloud/templates/partition/details.html:104
+#: partitioncloud/templates/partition/details.html:118
 msgid "Type"
 msgstr "Type"
 
-#: partitioncloud/templates/partition/details.html:105
+#: partitioncloud/templates/partition/details.html:119
 msgid "Displayed"
 msgstr "Affiché"
 
-#: partitioncloud/templates/partition/details.html:116
+#: partitioncloud/templates/partition/details.html:120
+msgid "mpos"
+msgstr "mpos"
+
+#: partitioncloud/templates/partition/details.html:131
+#: partitioncloud/templates/partition/details.html:134
 msgid "Download"
 msgstr "Télécharger"
 
-#: partitioncloud/templates/partition/details.html:126
+#: partitioncloud/templates/partition/details.html:144
 msgid "Add an attachment"
 msgstr "Ajouter une pièce-jointe"
 
