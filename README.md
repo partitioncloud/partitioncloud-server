@@ -4,13 +4,12 @@ Serveur web (basé sur Flask) pour gérer sa collection de partitions musicales
 
 ## Features
 
-### Liste non exhaustive
 - recherche de partitions en ligne et ajout à la base de données (par recherche Google)
 - partage d'un album par un lien direct sans nécessité de connexion (en lecture seule)
+- partitions interactives par le biais de [musescore-web-display](https://github.com/partitioncloud/musescore-web-display) : formats MuseScore (`.mscz`), MusicXML (`.mxl`, `.musicxml`) mais aussi fichiers audio (MP3, MIDI), superposés à la partition PDF, qui peut avoir ses repères de mesures.
 - Thème sombre
 - dashboard administrateur: gestion de tous les albums, partitions et utilisateurs
-- [CLI](https://github.com/partitioncloud/partitioncloud-cli) uniquement à des fins de synchronisation. Il serait bon d'ajouter une BDD locale avec les UUIDs des partitions
-- ~~Pas de Javascript~~ Complètement fonctionnel sans JavaScript, cela vient juste ajouter des [toutes petites améliorations](partitioncloud/static/scripts)
+- [CLI](https://github.com/partitioncloud/partitioncloud-cli) à des fins de synchronisatin
 
 ## Points à noter
 - Les partitions ajoutées sont accessibles à tous les utilisateurs depuis la recherche même si ils ne sont pas dans un album leur y donnant accès, pour limiter la redondance
