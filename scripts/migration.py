@@ -59,7 +59,8 @@ hooks = [
     ("v1.11.1", [("Install requests", v1_hooks.install_requests)]),
     ("v1.11.1", [("Uninstall google", v1_hooks.uninstall_google)]),
     ("v1.12.0", [("Download and build musescore-web-display", v1_hooks.install_musescore_web_display)]),
-    ("v1.12.0", [("Update database schema: add attachment:is_view", v1_hooks.add_is_view)])
+    ("v1.12.0", [("Update database schema: add attachment:is_view", v1_hooks.add_is_view)]),
+    ("v1.12.3", [("Update database schema: add attachment:has_mpos", v1_hooks.add_has_mpos)])
 ]
 
 

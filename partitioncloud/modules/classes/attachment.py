@@ -29,6 +29,7 @@ class Attachment():
         self.filetype = data["filetype"]
         self.partition_uuid = data["partition_uuid"]
         self.is_view = data["is_view"]
+        self.has_mpos = data["has_mpos"]
 
     def delete(self, instance_path) -> None:
         db = get_db()
@@ -41,9 +42,13 @@ class Attachment():
         )
         db.commit()
 
-        path = f"{instance_path}/attachments/{self.uuid}.{self.filetype}"
-        if os.path.exists(path):
-            os.remove(path)
+        paths = [f"{instance_path}/attachments/{self.uuid}.{self.filetype}"]
+        if self.has_mpos:
+            paths.append(f"{instance_path}/attachments/{self.uuid}.mpos")
+
+        for path in paths:
+            if os.path.exists(path):
+                os.remove(path)
 
     def __repr__(self):
         return f"<Attachment {self.name}.{self.filetype}>"

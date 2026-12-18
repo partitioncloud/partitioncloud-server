@@ -228,3 +228,6 @@ def install_musescore_web_display():
 
 def add_is_view():
     utils.run_sqlite_command("ALTER TABLE attachments ADD is_view BOOLEAN DEFAULT false")
+
+def add_has_mpos():
+    utils.run_sqlite_command("ALTER TABLE attachments ADD has_mpos BOOLEAN DEFAULT false")

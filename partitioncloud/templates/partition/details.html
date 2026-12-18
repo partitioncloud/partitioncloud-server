@@ -4,13 +4,27 @@
 {% block dialogs %}
 <dialog id="create-attachment">
     <h2>{{ _("Add an attachment to %(name)s", name=partition.name) }}</h2>
-    <form action="/partition/{{ partition.uuid }}/add-attachment" method="post" enctype="multipart/form-data">
+    <details>
+      <summary>{{ _("Add audio") }}</summary>
+      <form action="/partition/{{ partition.uuid }}/add-attachment" method="post" enctype="multipart/form-data">
         <input type="text" name="name" id="name" placeholder="{{ _('Name') }}"><br/>
-        <input type="checkbox" name="is-view" id="is-view">
-        <label for="is-view">{{ _("In the case of an mscz file, it is suitable to be viewed instead of the pdf.") }}</label><br/>
-        {{ input_file(".mp3,.mid,.mscz", required=true) }}
+        {{ input_file(".mp3,.mid", required=true) }}
         <input type="submit" value="{{ _('Add') }}">
-    </form>
+      </form>
+    </details>
+    <details>
+      <summary>{{ _("Add interactive score") }}</summary>
+      <form action="/partition/{{ partition.uuid }}/add-attachment" method="post" enctype="multipart/form-data">
+        <input type="text" name="name" id="name" placeholder="{{ _('Name') }}"><br/>
+        {{ input_file("." ~ appconfig.INTERACTIVE_EXTS | join(",."), required=true) }}
+        <br/>
+        {{ _("You can also add .mpos file for measures position") }}
+        {{ input_file(".mpos", required=false, name="mpos") }}
+        <input type="checkbox" name="is-view" id="is-view">
+        <label for="is-view">{{ _("This file is suitable to be viewed instead of the pdf.") }}</label><br/>
+        <input type="submit" value="{{ _('Add') }}">
+      </form>
+    </details>
     <a href="#!" class="close-dialog">Close</a>
 </dialog>
 {% endblock %}
@@ -103,6 +117,7 @@
       <th>{{ _("Name") }}</th>
       <th>{{ _("Type") }}</th>
       <th>{{ _("Displayed") }}</th>
+      <th>{{ _("mpos") }}</th>
       <th>{{ _("Actions") }}</th>
     </tr>
   </thead>
@@ -111,7 +126,10 @@
     <tr>
       <td>{{ attachment.name }}</td>
       <td>.{{ attachment.filetype }}</td>
-      <td>{% if attachment.filetype == "mscz" and attachment.is_view %}✓{% endif %}</td>
+      <td>{% if attachment.is_view %}✓{% endif %}</td>
+      <td>
+        {% if attachment.has_mpos %}<a href="/partition/attachment/{{ attachment.uuid }}.mpos">{{ _("Download") }}</a>{% endif %}
+      </td>
       <td>
         <a href="/partition/attachment/{{ attachment.uuid }}.{{ attachment.filetype }}">{{ _("Download") }}</a>
         <a class="red-text" href="/partition/attachment/{{ attachment.uuid }}/delete">{{ _("Delete") }}</a>

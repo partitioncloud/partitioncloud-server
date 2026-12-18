@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SCORE_DISPLAY_TAG=f7741bd
+SCORE_DISPLAY_TAG=23d484a
 
 [[ $FLASK_CONFIG_PATH ]] || FLASK_CONFIG_PATH="default_config.py"
 

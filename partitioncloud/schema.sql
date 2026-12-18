@@ -74,5 +74,6 @@ CREATE TABLE attachments (
 	filetype TEXT NOT NULL DEFAULT 'mp3',
 	partition_uuid INTEGER NOT NULL,
 	user_id INTEGER NOT NULL,
-	is_view BOOLEAN DEFAULT false
+	is_view BOOLEAN DEFAULT false,
+	has_mpos BOOLEAN DEFAULT false
 );

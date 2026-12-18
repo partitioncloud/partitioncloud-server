@@ -19,6 +19,7 @@ from .modules.googlesearch import get_possible_queries
 from .modules.db import get_db
 from .modules import permissions
 from .modules import utils
+from .modules import appconfig
 
 app = Flask(__name__)
 
@@ -190,7 +191,8 @@ def inject_default_variables():
         "permissions": permissions,
         "max_queries": get_possible_queries(g.user.is_admin) if g.user else 0,
         "FakeObject": utils.FakeObject,
-        "g_user": g.user
+        "g_user": g.user,
+        "appconfig": appconfig
     }
     if __version__ == "unknown":
         variables["version"] = ""

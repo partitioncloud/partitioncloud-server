@@ -775,6 +775,12 @@ midi-player {
     left: 0;
     right: 0;
     bottom: 0;
+    /* Override the global input[type="file"] padding/margin, which make
+    the invisible input overflow the area */
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0;
     opacity: 0;
     cursor: pointer;
 }

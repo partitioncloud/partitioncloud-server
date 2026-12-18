@@ -29,19 +29,31 @@
 
 {% set attachments = partition.get_attachments() %}
 {% set display_view = attachments
-    | selectattr('filetype', 'equalto', 'mscz')
+    | selectattr('filetype', 'in', appconfig.INTERACTIVE_EXTS)
     | selectattr('is_view')
     | first
     | default(none)
 %}
-{% set using_mscz = display_view is not none %}
+{% set using_interactive = display_view is not none %}
 
-{% if using_mscz %}
-<score-display src="/partition/attachment/{{ display_view.uuid }}.mscz" type="mscz" is-view>
+{% if not using_interactive %}
+  {% set first_interactive = attachments
+      | selectattr('filetype', 'in', appconfig.INTERACTIVE_EXTS)
+      | first
+      | default(none)
+  %}
+  {% if first_interactive is not none %}
+    {% set mpos = "/partition/attachment/"+first_interactive.uuid+".mpos" %}
+  {% endif %}
+{% endif %}
+
+{% if using_interactive %}
+{% set mpos = "/partition/attachment/"+display_view.uuid+".mpos" %}
+<score-display src="/partition/attachment/{{ display_view.uuid }}.{{ display_view.filetype }}" type="{{ display_view.filetype }}" is-view>
     <score-track type="mscz/synth:all">Tutti</score-track>
-    <score-view src="/partition/{{ partition.uuid }}" type="pdf">PDF</score-view>
+    <score-view src="/partition/{{ partition.uuid }}" type="pdf" mpos="{{ mpos }}">PDF</score-view>
 {% else %}
-<score-display src="/partition/{{ partition.uuid }}" type="pdf">
+<score-display src="/partition/{{ partition.uuid }}" type="pdf" mpos="{{ mpos }}">
 {% endif %}
   <score-download href="/partition/{{ partition.uuid }}">{{ _("Download PDF") }}</score-download>
 {% for attachment in attachments %}
@@ -52,11 +64,19 @@
     <score-track src="/partition/attachment/{{ attachment.uuid }}.mp3" type="audio">{{ attachment.name }}</score-track>
   {% elif attachment.filetype == "mid" %}
     <score-track src="/partition/attachment/{{ attachment.uuid }}.mid" type="midi">{{ attachment.name }}</score-track>
-  {% elif attachment.filetype == "mscz" and not (using_mscz and attachment.uuid == display_view.uuid) %}
+  {% elif attachment.filetype in appconfig.INTERACTIVE_EXTS and not (using_interactive and attachment.uuid == display_view.uuid) %}
     {% if attachment.is_view %}
-    <score-view type="mscz" src="/partition/attachment/{{ attachment.uuid }}.mscz">{{ attachment.name | default("mscz") }}</score-view>
+    <score-view
+      type="{{ attachment.filetype }}"
+      src="/partition/attachment/{{ attachment.uuid }}.{{ attachment.filetype }}">
+      {{ attachment.name | default(attachment.filetype) }}
+    </score-view>
     {% endif %}
-    <score-track type="mscz/synth:all" src="/partition/attachment/{{ attachment.uuid }}.mscz">{{ attachment.name | default("mscz") }}</score-track>
+    <score-track
+      type="mscz/synth:all"
+      src="/partition/attachment/{{ attachment.uuid }}.{{ attachment.filetype }}">
+      {{ attachment.name | default(attachment.filetype) }}
+    </score-track>
   {% endif %}
 {% endfor %}
 </score-display>

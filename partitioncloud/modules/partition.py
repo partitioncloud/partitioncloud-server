@@ -15,6 +15,7 @@ from .utils import User, Partition, Attachment
 from . import permissions
 from . import utils
 
+from .appconfig import INTERACTIVE_EXTS
 
 bp = Blueprint("partition", __name__, url_prefix="/partition")
 
@@ -63,8 +64,12 @@ def add_attachment(uuid):
 
     filename = request.files["file"].filename
     ext = filename.split(".")[-1].lower()
-    if ext not in ["mid", "mp3", "mscz"]:
+    if ext not in ["mid", "mp3"] + INTERACTIVE_EXTS:
         raise utils.InvalidRequest(_("Unsupported file type."))
+
+    has_mpos = False
+    if ext in INTERACTIVE_EXTS and "mpos" in request.files:
+        has_mpos = True
 
     attachments_dir = os.path.join(current_app.instance_path, "attachments")
     os.makedirs(attachments_dir, exist_ok=True)
@@ -75,10 +80,10 @@ def add_attachment(uuid):
         try:
             db.execute(
                 """
-                INSERT INTO attachments (uuid, name, filetype, partition_uuid, user_id, is_view)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO attachments (uuid, name, filetype, partition_uuid, user_id, is_view, has_mpos)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (attachment_uuid, name, ext, partition.uuid, g.user.id, is_view),
+                (attachment_uuid, name, ext, partition.uuid, g.user.id, is_view, has_mpos),
             )
         except db.IntegrityError:
             continue
@@ -89,6 +94,10 @@ def add_attachment(uuid):
             request.files["file"].save(
                 os.path.join(attachments_dir, f"{attachment_uuid}.{ext}")
             )
+            if has_mpos:
+                request.files["mpos"].save(
+                    os.path.join(attachments_dir, f"{attachment_uuid}.mpos")
+                )
         except OSError:
             db.rollback()
             raise
@@ -109,13 +118,18 @@ def get_attachment(uuid, filetype):
     attachment = Attachment(uuid=uuid)
 
     if filetype != attachment.filetype:
-        abort(404)
+        if not (attachment.has_mpos and filetype == "mpos"):
+            abort(404)
+
+    attachment_name = attachment.name
+    if attachment_name.lower() == attachment.filetype.lower():
+        attachment_name = Partition(uuid=attachment.partition_uuid).name
 
     return send_file(os.path.join(
             current_app.instance_path,
             "attachments",
-            f"{uuid}.{attachment.filetype}"
-        ), download_name = f"{attachment.name}.{attachment.filetype}"
+            f"{uuid}.{filetype}"
+        ), download_name = f"{attachment_name}.{filetype}"
     )
 
 
